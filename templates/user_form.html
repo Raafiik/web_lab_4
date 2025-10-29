@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_form_macros.html" as macros %}
+{% block content %}
+    <h1>{{ action }} User</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        {% if action == 'Create' %}
+            {{ macros.render_field(form.login) }}
+            {{ macros.render_field(form.password) }}
+        {% endif %}
+        {{ macros.render_field(form.surname) }}
+        {{ macros.render_field(form.name) }}
+        {{ macros.render_field(form.patronymic) }}
+        {{ macros.render_field(form.role_id) }}
+        {{ form.submit() }}
+    </form>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Cancel</a>
+{% endblock %}
